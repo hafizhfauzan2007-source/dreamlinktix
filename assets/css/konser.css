@@ -1,0 +1,85 @@
+/* Konser & detail konser — selaras dengan beranda (meja tiket) */
+:root {
+    --paper: #fff9f3;
+    --paper-2: #fdf1e7;
+    --ink: #2b1619;
+    --muted: #6d575a;
+    --line: #e4d0c8;
+    --hero-1: #8a4a52;
+    --maroon: #b0606a;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+}
+body { background: var(--paper); color: var(--ink); }
+.page-header {
+    background: var(--paper-2);
+    padding: 2.6rem 0 2.2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+}
+.page-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    color: var(--hero-1);
+    margin: 0 0 .4rem;
+}
+.page-header p {
+    color: var(--muted);
+    font-size: .98rem;
+    max-width: 52ch;
+    margin: 0 auto;
+}
+
+/* Kartu konser */
+.concert-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 22px 38px -28px rgba(60, 15, 24, .65);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .2s ease;
+}
+.concert-card:hover {
+    transform: translateY(-4px) rotate(-.6deg);
+    box-shadow: 0 26px 42px -24px rgba(60, 15, 24, .75);
+    border-color: var(--maroon);
+}
+.concert-card .card-poster { border-radius: 12px 12px 0 0; }
+.concert-card .card-body { padding: 1.1rem 1.15rem 1.2rem; gap: .55rem; }
+.concert-card .card-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: -.015em; color: var(--hero-1); margin: 0; }
+.concert-card .card-title a { color: inherit; }
+.concert-card .card-title a:hover { color: var(--maroon); }
+.concert-card .card-body .btn { min-height: 44px; }
+
+/* Detail konser */
+.konser-back { color: var(--muted); }
+.konser-back:hover { color: var(--maroon); }
+.konser-detail { gap: 2.25rem; }
+.konser-poster {
+    border-radius: 14px;
+    box-shadow: 0 28px 46px -30px rgba(60, 15, 24, .75);
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+}
+.konser-info h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -.025em;
+    color: var(--hero-1);
+    margin: .6rem 0 1rem;
+}
+.konser-meta li { display: flex; align-items: flex-start; gap: .6rem; font-size: .95rem; color: var(--ink); }
+.konser-meta svg { width: 18px; height: 18px; color: var(--maroon); flex-shrink: 0; margin-top: .15rem; }
+.konser-desc { color: var(--muted); line-height: 1.75; }
+.konser-galeri-label { font-family: var(--font-display); font-weight: 800; color: var(--hero-1); }
+.konser-galeri a { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.konser-galeri img { aspect-ratio: 4/3; border-radius: 8px; }
+.konser-actions .btn { min-height: 48px; padding: .8rem 1.35rem; font-size: .98rem; border-radius: 10px; }
+
+@media (max-width: 860px) {
+    .konser-detail { grid-template-columns: 1fr; gap: 1.75rem; }
+    .konser-poster { max-width: 360px; margin: 0 auto; }
+}

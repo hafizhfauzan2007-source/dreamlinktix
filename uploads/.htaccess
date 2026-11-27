@@ -1,0 +1,8 @@
+# Folder upload hanya untuk gambar.
+# Blokir eksekusi script agar file berbahaya yang lolos tetap tidak bisa dijalankan.
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Jangan tampilkan daftar isi folder.
+Options -Indexes
