@@ -2,10 +2,6 @@
 
 Platform web untuk layanan **jasa titip (jastip)** dan **war tiket konser**. Pelanggan dapat menelusuri konser yang dibuka, mempelajari layanan, melihat bukti transaksi dan testimoni, serta mendaftar langsung secara daring. Seluruh konser, galeri bukti, dan data pendaftar dikelola melalui panel admin.
 
-![PHP](https://img.shields.io/badge/PHP-PDO-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-4479A1?logo=mysql&logoColor=white)
-![Environment](https://img.shields.io/badge/XAMPP-Apache%20%2B%20MySQL-FB7A24?logo=xampp&logoColor=white)
-
 ## Daftar Isi
 
 - [Fitur Utama](#fitur-utama)
@@ -139,27 +135,9 @@ Pengaturan aplikasi berada di `config/app.php`.
    |---|---|
    | `admin` | `admin123` |
 
-   > **Penting:** kredensial ini hanya untuk instalasi awal. Segera ganti password setelah login pertama.
 
 3. Gunakan menu panel admin:
    - **Kelola Konser:** tambah dan ubah data konser. Konser berstatus **Open** otomatis tampil di beranda.
    - **Kelola Galeri:** unggah gambar ticket proof atau testimoni.
    - **Data Pendaftar:** pantau booking masuk, tinjau bukti bayar, ubah status menjadi **Lunas**, atau hapus data.
 4. Klik **Keluar** untuk mengakhiri sesi.
-
-## Keamanan
-
-Langkah pengamanan yang telah diterapkan:
-
-- Hashing password dengan bcrypt.
-- Prepared statement pada seluruh query untuk mencegah SQL injection.
-- Token CSRF pada setiap form.
-- Validasi berkas unggahan (tipe dan ukuran).
-- Regenerasi session saat login.
-- Penguncian login admin selama 5 menit setelah 5 kali percobaan gagal.
-
-Sebelum dipublikasikan ke server produksi:
-
-- [ ] Ganti password admin bawaan (`admin123`).
-- [ ] Set `APP_DEBUG` ke `false`.
-- [ ] Buat user database khusus dengan password yang kuat (jangan gunakan `root` tanpa password).
